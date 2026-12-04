@@ -13,7 +13,7 @@ tr_bill_rate(date = NULL)
 tr_bill_rates(date = NULL)
 }
 \arguments{
-\item{date}{(\code{NULL} | \code{character(1)} | \code{numeric(1)})\cr
+\item{date}{(\code{character(1)} | \code{numeric(1)} | \code{NULL})\cr
 Date in format yyyy or yyyymm. If \code{NULL}, all data is returned. Default \code{NULL}.}
 }
 \value{
