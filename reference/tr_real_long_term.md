@@ -18,7 +18,7 @@ tr_real_long_term(date = NULL)
 
 - date:
 
-  (`NULL` \| `character(1)` \| `numeric(1)`)  
+  (`character(1)` \| `numeric(1)` \| `NULL`)  
   Date in format yyyy or yyyymm. If `NULL`, all data is returned.
   Default `NULL`.
 

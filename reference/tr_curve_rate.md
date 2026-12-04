@@ -52,7 +52,7 @@ tr_forward_rate(
 
 - year:
 
-  (`NULL` \| `integer(1)`)  
+  (`integer(1)` \| `NULL`)  
   Year to download. Default is `NULL`. If `NULL`, then all available
   years are downloaded. The earliest year available depends on `x`: 1978
   for `"tnc"`, 1984 for `"hqm"`, and 2003 for `"trc"` and `"tbi"`.
