@@ -50,7 +50,7 @@ head(yield_curve)
 
 ## Related work
 
-- [ustyc](https://github.com/mrbcuda/ustyc) - R package to download and
-  parse the US Treasury yield curve data
-- [ustfd](https://github.com/groditi/ustfd) - R client for US Treasury
-  Fiscal Data API
+- [ustyc](https://CRAN.R-project.org/package=ustyc) - R package to
+  download and parse the US Treasury yield curve data
+- [ustfd](https://CRAN.R-project.org/package=ustfd) - R client for US
+  Treasury Fiscal Data API
