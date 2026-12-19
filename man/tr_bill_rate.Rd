@@ -17,8 +17,9 @@ tr_bill_rates(date = NULL)
 Date in format yyyy or yyyymm. If \code{NULL}, all data is returned. Default \code{NULL}.}
 }
 \value{
-A \code{\link[data.table:data.table]{data.table::data.table()}} containing the rates, or \code{NULL} when no entries were found. The
-\code{updated_at} column gives the feed's last update time as a \code{POSIXct} (UTC).
+A \code{\link[data.table:data.table]{data.table::data.table()}} containing the rates. The \code{updated_at} column gives the feed's
+last update time as a \code{POSIXct} (UTC). If no data has been published for \code{date}, Treasury
+responds with HTTP 404 and an error is raised. \code{NULL} is returned when the feed has no entries.
 }
 \description{
 These rates are the daily secondary market quotations on the most recently auctioned Treasury

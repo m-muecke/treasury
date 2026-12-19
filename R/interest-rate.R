@@ -10,8 +10,9 @@
 #' @param date (`character(1)` | `numeric(1)` | `NULL`)\cr
 #'   Date in format yyyy or yyyymm. If `NULL`, all data is returned. Default `NULL`.
 #' @returns
-#' A [data.table::data.table()] containing the rates, or `NULL` when no entries were found. The
-#' `updated_at` column gives the feed's last update time as a `POSIXct` (UTC).
+#' A [data.table::data.table()] containing the rates. The `updated_at` column gives the feed's
+#' last update time as a `POSIXct` (UTC). If no data has been published for `date`, Treasury
+#' responds with HTTP 404 and an error is raised. `NULL` is returned when the feed has no entries.
 #' @source <https://home.treasury.gov/treasury-daily-interest-rate-xml-feed>
 #' @family interest rate
 #' @export
