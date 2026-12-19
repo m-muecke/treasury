@@ -65,18 +65,12 @@ tr_curve_rate = function(
     years = years[findInterval(year, years)]
   }
   x = if (type == "monthly") x else paste0(x, "eom")
-  urls = vapply(
-    years,
-    function(year) {
-      sprintf(
-        "https://home.treasury.gov/system/files/226/%s_%02i_%02i.%s",
-        x,
-        year %% 100L,
-        (year + 4L) %% 100L,
-        if (year >= 2023L && !startsWith(x, "hqm")) "xlsx" else "xls"
-      )
-    },
-    ""
+  urls = sprintf(
+    "https://home.treasury.gov/system/files/226/%s_%02i_%02i.%s",
+    x,
+    years %% 100L,
+    (years + 4L) %% 100L,
+    ifelse(years >= 2023L & !startsWith(x, "hqm"), "xlsx", "xls")
   )
   if (x == "hqmeom") {
     urls = sub("88\\.xls$", "88_0.xls", urls)
