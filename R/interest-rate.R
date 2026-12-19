@@ -110,7 +110,7 @@ clean_bill_rate = function(dt) {
   dt[, type := sub("_2$", "", type)]
   dt[, c("type", "maturity") := tstrsplit(type, "_", fixed = TRUE, keep = 1:2)]
   dt[, maturity := gsub("wk", " weeks", maturity, fixed = TRUE)]
-  dt[, c("date", "type", "maturity", "maturity_date", "cusip", "value")][]
+  setcolorder(dt, c("date", "type", "maturity", "maturity_date", "cusip", "value"))
 }
 
 #' Daily treasury long-term rates

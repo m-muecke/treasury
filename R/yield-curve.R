@@ -105,7 +105,7 @@ tr_curve_rate = function(
       variable.factor = FALSE
     )
     dt[, yearmonth := as.Date(yearmonth)]
-    dt[, c("yearmonth", "maturity", "rate")]
+    setcolorder(dt, c("yearmonth", "maturity", "rate"))
   })
   rbindlist(res)
 }
