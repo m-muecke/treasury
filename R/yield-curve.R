@@ -76,18 +76,13 @@ tr_curve_rate = function(
     urls = sub("88\\.xls$", "88_0.xls", urls)
   }
 
-  months = rep(sprintf("%02i", 1:12), 5L)
   res = lapply(seq_along(urls), function(i) {
     tf = tempfile()
     on.exit(unlink(tf), add = TRUE)
     curl::curl_download(urls[[i]], tf)
-    dt = setDT(readxl::read_excel(tf, skip = 4L, .name_repair = function(nms) {
-      year = years[[i]]
-      years = rep(year:(year + 4L), each = 12L)
-      nms = paste(years, months, "01", sep = "-")
-      nms = c("maturity", "tmp", nms)
-      nms
-    }))
+    months = seq(as.Date(sprintf("%i-01-01", years[[i]])), by = "month", length.out = 60L)
+    col_names = c("maturity", "tmp", format(months))
+    dt = setDT(readxl::read_excel(tf, skip = 4L, .name_repair = \(nms) col_names))
     dt[, 2L := NULL]
     dt[, names(.SD) := lapply(.SD, as.numeric), .SDcols = is.logical]
     dt = melt(
