@@ -22,6 +22,5 @@ importFrom(httr2,
   req_url_query,
   req_user_agent,
   request,
-  resp_body_xml,
-  resps_successes
+  resp_body_xml
 )

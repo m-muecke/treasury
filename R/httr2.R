@@ -14,8 +14,7 @@ treasury = function(data, date, parse, clean = identity) {
 }
 
 tr_updated = function(resps) {
-  resp = if (inherits(resps, "list")) resps_successes(resps)[[1L]] else resps
-  xml_updated(resp_body_xml(resp))
+  xml_updated(resp_body_xml(resps[[1L]]))
 }
 
 tr_make_request = function(data, date) {
@@ -54,20 +53,13 @@ tr_make_request = function(data, date) {
       max_reqs = Inf
     )
   } else {
-    req_perform(req)
+    list(req_perform(req))
   }
 }
 
 tr_process_response = function(resps, fn) {
-  if (inherits(resps, "list")) {
-    dt = resps |>
-      resps_successes() |>
-      lapply(tr_parse_response, fn) |>
-      rbindlist()
-    if (nrow(dt) == 0L) NULL else dt
-  } else {
-    tr_parse_response(resps, fn)
-  }
+  dt = rbindlist(lapply(resps, tr_parse_response, fn))
+  if (nrow(dt) == 0L) NULL else dt
 }
 
 tr_entries = function(resp) {
