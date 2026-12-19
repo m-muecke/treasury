@@ -26,9 +26,10 @@ tr_real_long_term(date = NULL)
 
 A
 [`data.table::data.table()`](https://rdrr.io/pkg/data.table/man/data.table.html)
-containing the rates, or `NULL` when no entries were found. The
-`updated_at` column gives the feed's last update time as a `POSIXct`
-(UTC).
+containing the rates. The `updated_at` column gives the feed's last
+update time as a `POSIXct` (UTC). If no data has been published for
+`date`, Treasury responds with HTTP 404 and an error is raised. `NULL`
+is returned when the feed has no entries.
 
 ## See also
 

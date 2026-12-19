@@ -2,6 +2,8 @@
 
 ## treasury (development version)
 
+- The daily interest rate functions now also retry a request when the
+  connection fails, not only when the server responds that it is busy.
 - The examples for the daily interest rate functions are no longer run
   during package checks, as they require access to the Treasury website
   and failed whenever it was unavailable.
