@@ -34,15 +34,16 @@ tr_make_request = function(data, date) {
     date = "all"
   }
 
-  nm = "field_tdr_date_value"
-  if (nchar(date) == 6L) {
-    nm = paste(nm, "month", sep = "_")
-  }
+  monthly = nchar(date) == 6L
   req = request(
     "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml" # nolint
   ) |>
     req_user_agent(treasury_user_agent()) |>
-    req_url_query(data = data, "{nm}" := date) |> # nolint
+    req_url_query(
+      data = data,
+      field_tdr_date_value = if (!monthly) date,
+      field_tdr_date_value_month = if (monthly) date
+    ) |>
     req_retry(max_tries = 3L) |>
     req_tr_cache()
 
