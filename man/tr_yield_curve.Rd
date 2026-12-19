@@ -25,7 +25,7 @@ input market prices, which are indicative quotations obtained by the Federal Res
 Bank of New York at approximately 3:30 PM each business day.
 }
 \examples{
-\donttest{
+\dontrun{
 # get data for a single month
 tr_yield_curve("202201")
 # or for the entire year

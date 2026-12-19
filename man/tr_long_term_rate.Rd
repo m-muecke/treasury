@@ -27,7 +27,7 @@ which Treasury did not issue the 30-year bonds. The adjustment factor is returne
 \code{extrapolation_factor} column and is \code{NA} outside of that period.
 }
 \examples{
-\donttest{
+\dontrun{
 # get data for a single month
 tr_long_term_rate("202212")
 # or for the entire year

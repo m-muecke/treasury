@@ -16,7 +16,7 @@
 #' @family interest rate
 #' @export
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' # get data for a single month
 #' tr_yield_curve("202201")
 #' # or for the entire year
@@ -68,7 +68,7 @@ clean_yield_curve = function(dt) {
 #' @family interest rate
 #' @export
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' # get data for a single month
 #' tr_bill_rate("202201")
 #' # or for the entire year
@@ -128,7 +128,7 @@ clean_bill_rate = function(dt) {
 #' @family interest rate
 #' @export
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' # get data for a single month
 #' tr_long_term_rate("202212")
 #' # or for the entire year
@@ -178,7 +178,7 @@ clean_long_term_rate = function(dt) {
 #' @family interest rate
 #' @export
 #' @examples
-#' \donttest{
+#' \dontrun{
 #' # get data for a single month
 #' tr_real_yield_curve("202201")
 #' # or for the entire year

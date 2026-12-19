@@ -27,7 +27,7 @@ each business day. Treasury began publishing this series on January 2, 2004.
 At that time Treasury released 1 year of historical data.
 }
 \examples{
-\donttest{
+\dontrun{
 # get data for a single month
 tr_real_yield_curve("202201")
 # or for the entire year

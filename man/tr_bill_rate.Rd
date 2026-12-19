@@ -46,7 +46,7 @@ bill quoted for each maturity tranche.
 }
 
 \examples{
-\donttest{
+\dontrun{
 # get data for a single month
 tr_bill_rate("202201")
 # or for the entire year
