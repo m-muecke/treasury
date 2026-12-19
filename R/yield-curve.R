@@ -139,7 +139,7 @@ tr_par_yield = function(x = c("hqm", "tnc", "trc"), type = c("monthly", "end-of-
     sfx = "eom_qh_pars"
   }
   x = paste0(x, sfx)
-  download_data(x, nms, 6L, "maturity", "par_yield")
+  download_data(x, nms, "maturity", "par_yield")
 }
 
 #' @rdname tr_curve_rate
@@ -171,15 +171,15 @@ tr_forward_rate = function(x = c("tnc", "trc", "tbi"), type = c("monthly", "end-
     "10-year forward rate 10 years hence",
     "1-year forward rate 30 years hence"
   )
-  download_data(x, nms, 6L, "type", "forward_rate")
+  download_data(x, nms, "type", "forward_rate")
 }
 
-download_data = function(x, col_names, skip, names_to, values_to) {
+download_data = function(x, col_names, names_to, values_to) {
   url = sprintf("https://home.treasury.gov/system/files/226/%s.xls", x)
   tf = tempfile()
   on.exit(unlink(tf), add = TRUE)
   curl::curl_download(url, tf)
-  dt = setDT(readxl::read_excel(tf, col_names = col_names, skip = skip))
+  dt = setDT(readxl::read_excel(tf, col_names = col_names, skip = 6L))
   dt[, 2L := NULL]
   dt = melt(
     dt,
