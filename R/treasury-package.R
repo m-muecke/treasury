@@ -9,7 +9,6 @@
 #' @importFrom httr2 req_user_agent
 #' @importFrom httr2 request
 #' @importFrom httr2 resp_body_xml
-#' @importFrom httr2 resps_data
 #' @importFrom httr2 resps_successes
 "_PACKAGE"
 
