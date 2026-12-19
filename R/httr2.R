@@ -43,7 +43,7 @@ tr_make_request = function(data, date) {
       field_tdr_date_value = if (!monthly) date,
       field_tdr_date_value_month = if (monthly) date
     ) |>
-    req_retry(max_tries = 3L) |>
+    req_retry(max_tries = 3L, retry_on_failure = TRUE) |>
     req_tr_cache()
 
   if (date == "all") {
