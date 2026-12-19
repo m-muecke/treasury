@@ -23,7 +23,7 @@ Depends:
 Imports:
     curl,
     data.table (>= 1.16.0),
-    httr2 (>= 1.0.0),
+    httr2 (>= 1.2.0),
     xml2 (>= 1.0.0)
 Suggests:
     ggplot2 (>= 3.4.0),
