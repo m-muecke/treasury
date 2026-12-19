@@ -1,6 +1,6 @@
 # Changelog
 
-## treasury (development version)
+## treasury 0.7.1
 
 - The daily interest rate functions now also retry a request when the
   connection fails, not only when the server responds that it is busy.
