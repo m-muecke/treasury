@@ -1,5 +1,7 @@
 # treasury (development version)
 
+* The examples for the daily interest rate functions are no longer run during package checks, as they require access to the Treasury website and failed whenever it was unavailable.
+
 # treasury 0.7.0
 
 * The daily interest rate functions no longer emit a spurious data.table shallow copy warning when downloading the full history with `date = NULL`.
